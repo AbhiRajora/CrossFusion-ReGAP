@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints & large datasets (not tracked in Git)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+working/
+output/
+final_png/
+datasets/
+megavul/
+data/
+*.jsonl
+*.json.gz
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db

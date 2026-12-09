@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crossfusion-regap"
+version = "1.0.0"
+description = "Failure-Aware Automatic Program Repair with CrossFusion-ReGAP and PPO on CodeT5+"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Kartik Rajora", email = "kartikrajora198@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5.0",
+    "transformers>=4.46.3",
+    "numpy>=1.26.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.4.0",
+    "matplotlib>=3.8.0",
+    "tqdm>=4.66.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
