@@ -1,0 +1,20 @@
+{
+  "Defects4J (Java)": {
+    "n_test": 500,
+    "EM": 0.002,
+    "EM (ws-normalised)": 0.002,
+    "Plausible EM": 0.08,
+    "Char F1": 0.27201737882302973,
+    "BLEU-4": 0.009267123098960169,
+    "PPL": 6.023086289365967
+  },
+  "BugsInPy (Python)": {
+    "n_test": 500,
+    "EM": 0.0,
+    "EM (ws-normalised)": 0.0,
+    "Plausible EM": 0.168,
+    "Char F1": 0.4768820391529624,
+    "BLEU-4": 0.00886518684829578,
+    "PPL": 4.517265077684405
+  }
+}

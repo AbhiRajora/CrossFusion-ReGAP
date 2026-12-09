@@ -105,11 +105,21 @@ flowchart TD
 ```text
 CrossFusion-ReGAP/
 ├── assets/                               # Evaluation charts from notebook runs
+├── datasets/                             # Held-out & OOD JSON benchmark datasets
+│   ├── megavul_test.json                 # 1,798 MegaVul C/C++ test pairs
+│   ├── bigvul_test.json                  # 1,798 Big-Vul C/C++ OOD test pairs
+│   ├── vulrd_test.json                   # 1,706 VulRD C/C++ OOD test pairs
+│   ├── bugscpp_test.json                 # 845 BugsC++ C/C++ OOD test pairs
+│   ├── defects4j_test.json               # 1,967 Defects4J Java benchmark entries
+│   └── bugsinpy_test.json                # 1,206 BugsInPy Python benchmark entries
 ├── docs/
 │   ├── Project_Report.pdf                # Full 17-page technical project report
 │   └── Project_Poster.docx               # Research poster summary
 ├── notebooks/
 │   └── CrossFusion_ReGAP_MegaVul.ipynb   # Executed 125-cell experiment notebook
+├── results/                              # Saved cross-dataset & cross-language metrics
+│   ├── benchmark_cross_dataset_results.json
+│   └── cross_language_defects4j_bugsinpy_results.json
 ├── src/crossfusion_regap/
 │   ├── __init__.py
 │   ├── data_utils.py                     # Hunk extraction, edit classification, CVE split
@@ -140,10 +150,10 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-### Reproducing Full Training & Evaluation
-1. Download the MegaVul C/C++ JSON dataset and place it at `./megavul/c_cpp/megavul.json` (or set `MEGAVUL_PATH`).
-2. Optionally configure `APR_WORK_DIR`, `APR_DATASETS_DIR`, and `APR_OUTPUT_DIR`.
-3. Run `notebooks/CrossFusion_ReGAP_MegaVul.ipynb` on a GPU with ≥ 40 GB VRAM (e.g., NVIDIA A100):
+### Included Benchmark Datasets & Reproducing Training
+- All six held-out and out-of-distribution JSON test benchmarks (`megavul_test.json`, `bigvul_test.json`, `vulrd_test.json`, `bugscpp_test.json`, `defects4j_test.json`, `bugsinpy_test.json`) are included directly in [`datasets/`](datasets), and the recorded evaluation metrics are in [`results/`](results).
+- For full training from scratch, place the full raw MegaVul C/C++ JSON (`megavul.json` / `megavul_simple.json`, omitted from Git because it exceeds GitHub's 100 MB file limit) at `./megavul/c_cpp/megavul.json` or set `MEGAVUL_PATH`.
+- Optionally configure `APR_WORK_DIR`, `APR_DATASETS_DIR`, and `APR_OUTPUT_DIR`, then run `notebooks/CrossFusion_ReGAP_MegaVul.ipynb` on a GPU with ≥ 40 GB VRAM (e.g., NVIDIA A100):
    - Blocks `1–8`: Dataset ingestion, hunk extraction, and leak-free CVE split
    - Blocks `25–36` & `90–94`: CrossFusion-ReGAP supervised training & fine-tuning
    - Blocks `95–110`: Failure-aware frozen & full fine-tuning variants

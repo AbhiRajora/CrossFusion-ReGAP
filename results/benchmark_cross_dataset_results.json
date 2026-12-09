@@ -1,0 +1,164 @@
+{
+  "stages": {
+    "CodeBERT (file-level)": {
+      "EM": 0.0,
+      "EM (ws-normalised)": 0.0,
+      "Char F1": 0.1299999905543263,
+      "Fix-region EM": 0.0,
+      "n_test": 1798.0,
+      "CLS acc": null
+    },
+    "CodeBERT (hunk)": {
+      "EM": 0.0,
+      "EM (ws-normalised)": 0.0,
+      "Char F1": 0.17854862055682194,
+      "Fix-region EM": 0.0,
+      "n_test": 1764.0,
+      "CLS acc": null
+    },
+    "CodeBERT (hunk, dynamic pad)": {
+      "EM": 0.0,
+      "EM (ws-normalised)": 0.0,
+      "Char F1": 0.28169063760568436,
+      "Fix-region EM": 0.0,
+      "n_test": 1764.0,
+      "CLS acc": null
+    },
+    "CrossFusion-ReGAP (stage A)": {
+      "EM": 0.1596218020022247,
+      "EM (ws-normalised)": 0.1724137931034483,
+      "BLEU-4": 0.8444,
+      "PPL": 1.08,
+      "Char F1": 0.9464,
+      "Fix-region EM": 0.1669,
+      "CLS acc": 0.8749,
+      "CLS macro-F1": 0.412,
+      "n_test": 1798.0
+    },
+    "Stage A model, file-level test": {
+      "EM": 0.0,
+      "EM (ws-normalised)": 0.0,
+      "BLEU-4": 2.0930443050510478e-220,
+      "Char F1": 0.3911788758429892,
+      "Fix-region EM": 0.0,
+      "n_test": 1798.0
+    },
+    "CrossFusion fine-tuned (baseline)": {
+      "EM": 0.06284760845383759,
+      "EM (ws-normalised)": 0.06952169076751946,
+      "BLEU-4": 0.14107632719017024,
+      "Char F1": 0.6246846831546061,
+      "Fix-region EM": 0.06340378197997776,
+      "CLS acc": 0.8837597330367074,
+      "CLS macro-F1": 0.41418508536164206,
+      "n_test": 1798.0
+    },
+    "Failure-Aware (full)": {
+      "EM": 0.10289210233592881,
+      "EM (ws-normalised)": 0.11012235817575083,
+      "BLEU-4": 0.16648066144903617,
+      "Char F1": 0.6338125272837462,
+      "Fix-region EM": 0.10289210233592881,
+      "CLS acc": 0.8887652947719689,
+      "CLS macro-F1": 0.4128026599509489,
+      "n_test": 1798.0
+    },
+    "Failure-Aware (frozen)": {
+      "EM": 0.059510567296996664,
+      "EM (ws-normalised)": 0.06840934371523916,
+      "BLEU-4": 0.1343559509985005,
+      "Char F1": 0.6202710676105505,
+      "Fix-region EM": 0.060066740823136816,
+      "CLS acc": 0.8826473859844272,
+      "CLS macro-F1": 0.40716849301296876,
+      "n_test": 1798.0
+    },
+    "Failure-Aware + PPO": {
+      "EM": 0.10289210233592881,
+      "EM (ws-normalised)": 0.11012235817575083,
+      "BLEU-4": 0.16648066144903617,
+      "Char F1": 0.6338125272837462,
+      "Fix-region EM": 0.10289210233592881,
+      "CLS acc": 0.8887652947719689,
+      "CLS macro-F1": 0.4128026599509489,
+      "n_test": 1798.0,
+      "PPL": 1.761160963384854
+    },
+    "Failure-Aware + PPO (Best-of-8)": {
+      "EM": 0.40878754171301446,
+      "EM (ws-normalised)": 0.41601779755283647,
+      "Char F1": 0.9521676038073528,
+      "Fix-region EM": 0.41601779755283647,
+      "CLS acc": 0.6618464961067854,
+      "n_test": 1798.0
+    },
+    "CrossFusion-ReGAP (CodeT5+ 770M)": {
+      "EM": 0.1596218020022247,
+      "EM (ws-normalised)": 0.1724137931034483,
+      "BLEU-4": 0.8444,
+      "PPL": 1.08,
+      "Char F1": 0.9464,
+      "Fix-region EM": 0.1669,
+      "CLS acc": 0.8749,
+      "CLS macro-F1": 0.412,
+      "n_test": 1798.0
+    }
+  },
+  "benchmarks": {
+    "MegaVul (In-Domain)": {
+      "EM": 0.10289210233592881,
+      "EM (ws-normalised)": 0.11012235817575083,
+      "BLEU-4": 0.16648066144903617,
+      "Char F1": 0.6338125272837462,
+      "Fix-region EM": 0.10289210233592881,
+      "CLS acc": 0.8887652947719689,
+      "CLS macro-F1": 0.4128026599509489,
+      "n_test": 1798.0,
+      "PPL": 1.761160963384854
+    },
+    "Big-Vul (OOD)": {
+      "EM": 0.004449388209121246,
+      "EM (ws-normalised)": 0.020578420467185762,
+      "BLEU-4": 0.09748396248657094,
+      "Char F1": 0.24534138228110924,
+      "Fix-region EM": 0.006117908787541713,
+      "CLS acc": 0.7586206896551724,
+      "CLS macro-F1": 0.21568627450980393,
+      "n_test": 1798.0,
+      "PPL": 1.1114680632796117
+    },
+    "VulRD (OOD)": {
+      "EM": 0.0,
+      "EM (ws-normalised)": 0.0,
+      "BLEU-4": 0.052812953157797174,
+      "Char F1": 0.24304921618099248,
+      "Fix-region EM": 0.0,
+      "CLS acc": 0.1981242672919109,
+      "CLS macro-F1": 0.08312838170191834,
+      "n_test": 1706.0,
+      "PPL": 4.252557292833513
+    },
+    "BugsC++ (OOD)": {
+      "EM": 0.0035502958579881655,
+      "EM (ws-normalised)": 0.0035502958579881655,
+      "BLEU-4": 0.011599550546914606,
+      "Char F1": 0.2714450313360762,
+      "Fix-region EM": 0.0035502958579881655,
+      "CLS acc": 0.7242603550295857,
+      "CLS macro-F1": 0.30278286602924964,
+      "n_test": 845.0,
+      "PPL": 3.713436902324469
+    },
+    "Combined (All 4 Datasets)": {
+      "EM": 0.031885472588254436,
+      "EM (ws-normalised)": 0.0387180738571661,
+      "BLEU-4": 0.0934616743347269,
+      "Char F1": 0.36192154606822147,
+      "Fix-region EM": 0.03237351553603384,
+      "CLS acc": 0.6364080039043436,
+      "CLS macro-F1": 0.29118461257938116,
+      "n_test": 6147.0,
+      "PPL": 1.4178322646735475
+    }
+  }
+}

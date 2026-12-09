@@ -12,7 +12,7 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Model checkpoints & large datasets (not tracked in Git)
+# Model checkpoints & large raw datasets (>100 MB not tracked in Git)
 *.pt
 *.pth
 *.bin
@@ -21,8 +21,9 @@ venv/
 working/
 output/
 final_png/
-datasets/
 megavul/
+megavul.json
+megavul_simple.json
 data/
 *.jsonl
 *.json.gz

@@ -103,6 +103,35 @@ class TestRepoArtifacts(unittest.TestCase):
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
         self.assertEqual(len(nb["cells"]), 125)
 
+    def test_benchmark_json_datasets_and_results(self):
+        expected_counts = {
+            "megavul_test.json": 1798,
+            "bigvul_test.json": 1798,
+            "vulrd_test.json": 1706,
+            "bugscpp_test.json": 845,
+            "defects4j_test.json": 1967,
+            "bugsinpy_test.json": 1206,
+        }
+        for fname, count in expected_counts.items():
+            data = json.loads((REPO_ROOT / "datasets" / fname).read_text(encoding="utf-8"))
+            self.assertIsInstance(data, list)
+            self.assertEqual(len(data), count)
+            self.assertIn("context", data[0])
+            self.assertIn("buggy", data[0])
+            self.assertIn("fixed", data[0])
+
+        cross_res = json.loads(
+            (REPO_ROOT / "results" / "benchmark_cross_dataset_results.json").read_text(encoding="utf-8")
+        )
+        self.assertIn("benchmarks", cross_res)
+        self.assertIn("MegaVul (In-Domain)", cross_res["benchmarks"])
+
+        lang_res = json.loads(
+            (REPO_ROOT / "results" / "cross_language_defects4j_bugsinpy_results.json").read_text(encoding="utf-8")
+        )
+        self.assertIn("Defects4J (Java)", lang_res)
+        self.assertIn("BugsInPy (Python)", lang_res)
+
 
 if __name__ == "__main__":
     unittest.main()
