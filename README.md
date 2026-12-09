@@ -72,6 +72,10 @@ flowchart TD
 | **Failure-Aware + PPO (23.6M RL)** | **10.29%** (185/1,798) | **11.01%** | **41.99%** (755/1,798) | **16.65%** | **63.38%** | — |
 
 <p align="center">
+  <img src="assets/stage1_training_curves.png" alt="Stage 1 Training and Validation Curves" width="760"/>
+</p>
+
+<p align="center">
   <img src="assets/flower_diagram_apr_pipeline.png" alt="Repair Overlap Across Stages" width="520"/>
   <img src="assets/plausible_em_all_datasets_bar.png" alt="Plausible EM Across Datasets" width="520"/>
 </p>

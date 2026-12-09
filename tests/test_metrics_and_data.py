@@ -102,6 +102,11 @@ class TestRepoArtifacts(unittest.TestCase):
         nb_path = REPO_ROOT / "notebooks" / "CrossFusion_ReGAP_MegaVul.ipynb"
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
         self.assertEqual(len(nb["cells"]), 125)
+        ids = [c.get("id") for c in nb["cells"]]
+        self.assertTrue(all(isinstance(cid, str) and len(cid) > 0 for cid in ids))
+        self.assertEqual(len(set(ids)), 125)
+        self.assertNotIn("widgets", nb.get("metadata", {}))
+        self.assertLess(nb_path.stat().st_size, 1_000_000)
 
     def test_benchmark_json_datasets_and_results(self):
         expected_counts = {
